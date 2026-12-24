@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Bank statement converter</title>
+<meta name="description" content="Turn MT940 and CAMT.053 bank statement files into CSV in your browser, with totals checked against the bank’s balances. Nothing is uploaded.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/bank-page.js"></script>
+</head>
+<body>
+<main class="guide">
+<div class="intro wide slim"><div class="wrap">
+<h1>Bank statement converter</h1>
+<p>Add your bank’s file and get a spreadsheet of transactions. Every statement is checked against the bank’s own opening and closing balances.</p>
+<p><strong>Your files stay on your computer.</strong> Nothing in them is uploaded.</p>
+</div></div>
+<div class="wrap">
+<section class="tool" aria-label="Bank statement converter">
+<noscript><p><strong>This tool needs JavaScript, which is switched off in your browser.</strong></p></noscript>
+<div id="tool" hidden>
+<div id="drop" class="drop">
+<label for="file">Choose your bank files, or drop them here</label>
+<input id="file" type="file" accept=".sta,.mt940,.940,.942,.txt,.swi,.fin,.xml,.camt,.053,.c53,.zip,.gz" multiple>
+<p>MT940 (.sta, .940, .txt) or CAMT.053 (.xml), or a zip of them. Add as many as you like.</p>
+<button type="button" class="plain" id="sample">Try it with sample statements</button>
+<p id="status" role="status"></p>
+</div>
+<div id="out" aria-live="polite"></div>
+</div>
+</section>
+</div>
+</main>
+</body>
+</html>

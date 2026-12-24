@@ -1,0 +1,12 @@
+{
+  "name": "bank-statement-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn MT940 and CAMT.053 bank statement files into CSV in your browser, with totals checked against the bank’s balances. Nothing is uploaded.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test test/*.test.mjs"
+  }
+}
